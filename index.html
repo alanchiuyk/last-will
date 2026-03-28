@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singapore Last Will & Testament</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --ink-light: #4a3f2f;
+    --ink-faint: #8a7a65;
+    --cream: #faf7f2;
+    --parchment: #f3ede2;
+    --border: #d4c9b5;
+    --accent: #8b2020;
+    --accent-light: #c9483820;
+    --gold: #c9a84c;
+    --gold-light: #f5ecd5;
+    --section-bg: #f8f5ef;
+    --white: #ffffff;
+    --success: #2d6a4f;
+    --warning: #856200;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, #e8dfc820 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, #d4c9b520 0%, transparent 60%);
+  }
+
+  /* ─── HEADER ─────────────────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+  .header-seal {
+    font-size: 2.8rem;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  header .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .header-rule {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto 0;
+    position: relative;
+  }
+
+  /* ─── PROGRESS ───────────────────────────────────────── */
+  .progress-bar {
+    background: var(--ink);
+    padding: 0 2rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .step-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    padding: 0.5rem 1.2rem;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s;
+    min-width: 80px;
+  }
+  .step-tab .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+    background: #2a2018;
+    border-radius: 50%;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s;
+  }
+  .step-tab .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: #6a5f4f;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    text-align: center;
+  }
+  .step-tab.active { border-bottom-color: var(--gold); }
+  .step-tab.active .num { background: var(--gold); color: var(--ink); font-weight: 500; }
+  .step-tab.active .label { color: var(--gold); }
+  .step-tab.done .num { background: var(--success); color: #fff; }
+  .step-tab.done .label { color: #6a9a80; }
+
+  /* ─── MAIN LAYOUT ────────────────────────────────────── */
+  .container {
+    max-width: 820px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 24px rgba(26,18,8,0.06);
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+  .section-card.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION TITLE ──────────────────────────────────── */
+  .section-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -0.4rem;
+  }
+  .section-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .section-title p {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    margin-top: 0.3rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ─── FORM FIELDS ────────────────────────────────────── */
+  .field-group {
+    margin-bottom: 1.4rem;
+  }
+  .field-row {
+    display: grid;
+    gap: 1.2rem;
+    margin-bottom: 1.4rem;
+  }
+  .field-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .field-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.45rem;
+  }
+  label .optional {
+    color: var(--ink-faint);
+    font-weight: 300;
+    margin-left: 0.3rem;
+  }
+  label .required { color: var(--accent); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 1px;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.88rem;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-light);
+    background: var(--white);
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-faint); font-style: italic; font-size: 0.83rem; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a7a65'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2rem; }
+  textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+  /* ─── SUBSECTION ─────────────────────────────────────── */
+  .subsection {
+    background: var(--section-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 1.5rem 1rem;
+    margin: 1.5rem 0;
+    border-radius: 0 1px 1px 0;
+  }
+  .subsection-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ─── ASSETS TABLE ───────────────────────────────────── */
+  .asset-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    align-items: end;
+  }
+  .btn-remove {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 1px;
+    color: var(--ink-faint);
+    cursor: pointer;
+    padding: 0.6rem 0.7rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    transition: all 0.2s;
+  }
+  .btn-remove:hover { border-color: var(--accent); color: var(--accent); background: #fff0f0; }
+  .btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 1px;
+    color: var(--ink-light);
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-add:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-light); }
+
+  /* ─── INFO BOX ───────────────────────────────────────── */
+  .info-box {
+    background: var(--gold-light);
+    border: 1px solid #e0cb88;
+    border-radius: 1px;
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--warning);
+  }
+  .info-box strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    color: var(--gold);
+  }
+  .info-box ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+  .info-box li { margin-bottom: 0.35rem; }
+
+  .alert-box {
+    background: #fff5f5;
+    border: 1px solid #f5c6c6;
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #6b2020;
+    border-radius: 0 1px 1px 0;
+  }
+
+  /* ─── NAV BUTTONS ────────────────────────────────────── */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 0.85rem 2.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover { background: #2d2416; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,18,8,0.2); }
+  .btn-secondary {
+    background: none;
+    color: var(--ink-light);
+    border: 1px solid var(--border);
+    padding: 0.85rem 1.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink-light); color: var(--ink); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0.85rem 2.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 1px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+  .btn-gold:hover { background: #b8943f; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.4); }
+
+  /* ─── REVIEW PAGE ────────────────────────────────────── */
+  .review-block {
+    border: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .review-block-title {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.6rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .review-block-edit {
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+  }
+  .review-block-edit:hover { color: #e0c060; }
+  .review-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+  }
+  .review-key {
+    background: var(--section-bg);
+    padding: 0.55rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .review-val {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    word-break: break-word;
+  }
+  .review-key:last-of-type, .review-val:last-of-type { border-bottom: none; }
+
+  /* ─── PRINT STYLES ───────────────────────────────────── */
+  @media print {
+    header, .progress-bar, .nav-buttons, .step-tab, .btn-add, .btn-remove { display: none !important; }
+    body { background: white; }
+    .section-card { display: block !important; box-shadow: none; border: none; padding: 1rem 0; margin: 0; }
+    .container { max-width: 100%; margin: 0; padding: 1cm 2cm; }
+    .print-will { display: block !important; }
+    .review-block { break-inside: avoid; }
+    @page { margin: 2cm; size: A4; }
+    .no-print { display: none !important; }
+    .print-will-body { font-family: 'Libre Baskerville', serif; }
+  }
+
+  /* ─── LEGAL DOC OUTPUT ───────────────────────────────── */
+  .will-document {
+    display: none;
+    font-family: 'Libre Baskerville', serif;
+  }
+  .will-doc-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .will-doc-subtitle {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #555;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .will-doc-section { margin-bottom: 1.5rem; }
+  .will-doc-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .will-doc-section p { font-size: 0.9rem; line-height: 1.8; margin-bottom: 0.6rem; text-align: justify; }
+  .will-doc-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 0.8rem 0; }
+  .will-doc-table th { background: #1a1208; color: white; padding: 0.5rem 0.8rem; text-align: left; }
+  .will-doc-table td { border: 1px solid #ccc; padding: 0.5rem 0.8rem; }
+  .will-doc-table tr:nth-child(even) td { background: #f9f7f3; }
+  .sig-block { margin-top: 2rem; }
+  .sig-line { border-top: 1px solid #333; width: 280px; margin-top: 2.5rem; margin-bottom: 0.3rem; }
+  .sig-label { font-size: 0.8rem; color: #555; font-family: 'DM Mono', monospace; }
+
+  @media (max-width: 640px) {
+    .section-card { padding: 1.5rem 1.2rem; }
+    .field-row.cols-2, .field-row.cols-3 { grid-template-columns: 1fr; }
+    .asset-row { grid-template-columns: 1fr; }
+    .step-tab .label { display: none; }
+    .review-grid { grid-template-columns: 1fr; }
+    .review-key { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-seal">⚖</div>
+  <h1>Last Will &amp; Testament</h1>
+  <p class="subtitle">Republic of Singapore · Wills Act 1838 (Cap. 352)</p>
+  <div class="header-rule"></div>
+</header>
+
+<div class="progress-bar" id="progressBar">
+  <div class="step-tab active" onclick="goTo(0)" data-step="0">
+    <div class="num">1</div><div class="label">Testator</div>
+  </div>
+  <div class="step-tab" onclick="goTo(1)" data-step="1">
+    <div class="num">2</div><div class="label">Executor</div>
+  </div>
+  <div class="step-tab" onclick="goTo(2)" data-step="2">
+    <div class="num">3</div><div class="label">Guardian</div>
+  </div>
+  <div class="step-tab" onclick="goTo(3)" data-step="3">
+    <div class="num">4</div><div class="label">Assets</div>
+  </div>
+  <div class="step-tab" onclick="goTo(4)" data-step="4">
+    <div class="num">5</div><div class="label">Estate</div>
+  </div>
+  <div class="step-tab" onclick="goTo(5)" data-step="5">
+    <div class="num">6</div><div class="label">Funeral</div>
+  </div>
+  <div class="step-tab" onclick="goTo(6)" data-step="6">
+    <div class="num">7</div><div class="label">Review</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ═══ STEP 1: TESTATOR ════════════════════════════════════════ -->
+  <div class="section-card active" id="step-0">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">
+        <h2>Declaration of Testator</h2>
+        <p>Your personal particulars as the person making this Will. Enter your details exactly as they appear on your NRIC or Passport.</p>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Full Legal Name <span class="required">*</span></label>
+      <input type="text" id="t_name" placeholder="As per NRIC / Passport">
+    </div>
+    <div class="field-row cols-2">
+      <div>
+        <label>NRIC / FIN / Passport No. <span class="required">*</span></label>
+        <input type="text" id="t_nric" placeholder="e.g. S1234567A">
+      </div>
+      <div>
+        <label>Date of Birth <span class="required">*</span></label>
+        <input type="date" id="t_dob">
+      </div>
+    </div>
+    <div class="field-row cols-2">
+      <div>
+        <label>Nationality / Residency Status <span class="required">*</span></label>
+        <select id="t_nationality">
+          <option value="">Select…</option>
+          <option>Singapore Citizen</option>
+          <option>Singapore Permanent Resident</option>
+          <option>Employment Pass Holder</option>
+          <option>Dependent Pass Holder</option>
+          <option>Other Foreign National</option>
+        </select>
+      </div>
+      <div>
+        <label>Religion <span class="optional">(optional)</span></label>
+        <select id="t_religion">
+          <option value="">Select…</option>
+          <option>Buddhist</option>
+          <option>Christian</option>
+          <option>Catholic</option>
+          <option>Islam</option>
+          <option>Hindu</option>
+          <option>Taoist</option>
+          <option>No Religion / Prefer Not to Say</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <label>Residential Address <span class="required">*</span></label>
+      <input type="text" id="t_address" placeholder="Block / Street Name / Unit No. / Singapore XXXXXX">
+    </div>
+
+    <div class="info-box">
+      <strong>⚠ Muslim Testators</strong>
+      If you are Muslim, your estate is governed by the Administration of Muslim Law Act (AMLA) and Islamic inheritance rules. This template provides a general guide only. Please consult MUIS (muis.gov.sg) for a syariah-compliant will (Wasiat).
+    </div>
+
+    <div class="nav-buttons">
+      <div></div>
+      <button class="btn-primary" onclick="next()">Next: Executor →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 2: EXECUTOR ════════════════════════════════════════ -->
+  <div class="section-card" id="step-1">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">
+        <h2>Appointment of Executor(s)</h2>
+        <p>Your Executor is legally responsible for administering your estate. Choose someone you trust deeply — ideally a family member or close friend who lives in Singapore.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">◆ Primary Executor</div>
+      <div class="field-group">
+        <label>Full Legal Name <span class="required">*</span></label>
+        <input type="text" id="e1_name" placeholder="">
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>NRIC / Passport No. <span class="required">*</span></label>
+          <input type="text" id="e1_nric" placeholder="">
+        </div>
+        <div>
+          <label>Relationship to You <span class="required">*</span></label>
+          <input type="text" id="e1_rel" placeholder="e.g. Spouse, Sibling, Friend">
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>Contact Number</label>
+          <input type="tel" id="e1_phone" placeholder="+65 9XXX XXXX">
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" id="e1_email" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">◆ Substitute Executor <span style="color:var(--ink-faint);font-size:0.62rem;">(Recommended — acts if primary is unable or unwilling)</span></div>
+      <div class="field-group">
+        <label>Full Legal Name <span class="optional">(optional)</span></label>
+        <input type="text" id="e2_name" placeholder="">
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>NRIC / Passport No.</label>
+          <input type="text" id="e2_nric" placeholder="">
+        </div>
+        <div>
+          <label>Relationship to You</label>
+          <input type="text" id="e2_rel" placeholder="">
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>Contact Number</label>
+          <input type="tel" id="e2_phone" placeholder="">
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" id="e2_email" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-secondary" onclick="prev()">← Back</button>
+      <button class="btn-primary" onclick="next()">Next: Guardian →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 3: GUARDIAN ════════════════════════════════════════ -->
+  <div class="section-card" id="step-2">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">
+        <h2>Appointment of Guardian</h2>
+        <p>If you have children under 21, appoint someone to care for them. If not applicable, leave blank and proceed.</p>
+      </div>
+    </div>
+
+    <div class="info-box" style="background:#f0f7f0;border-color:#a8d4a8;color:#2d5a2d;">
+      <strong>ℹ When This Applies</strong>
+      This section applies only if you have minor children (under 21 years of age) at the time of your death. If you have no minor children, skip this section.
+    </div>
+
+    <div class="field-group">
+      <label>Child / Children's Names <span class="optional">(optional)</span></label>
+      <input type="text" id="g_children" placeholder="e.g. Tan Xiao Ming (DOB 12/3/2018), Tan Xiao Ling (DOB 5/7/2021)">
+    </div>
+    <div class="subsection">
+      <div class="subsection-title">◆ Appointed Guardian</div>
+      <div class="field-group">
+        <label>Full Legal Name <span class="optional">(optional)</span></label>
+        <input type="text" id="g_name" placeholder="">
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>NRIC / Passport No.</label>
+          <input type="text" id="g_nric" placeholder="">
+        </div>
+        <div>
+          <label>Relationship to Child(ren)</label>
+          <input type="text" id="g_rel" placeholder="e.g. Aunt, Uncle, Family Friend">
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>Contact Number</label>
+          <input type="tel" id="g_phone" placeholder="+65">
+        </div>
+        <div>
+          <label>Email Address</label>
+          <input type="email" id="g_email" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-secondary" onclick="prev()">← Back</button>
+      <button class="btn-primary" onclick="next()">Next: Assets →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 4: SPECIFIC GIFTS ══════════════════════════════════ -->
+  <div class="section-card" id="step-3">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">
+        <h2>Specific Gifts &amp; Bequests</h2>
+        <p>List specific assets you wish to leave to named individuals. Add as many rows as needed.</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>⚠ CPF &amp; Insurance — NOT covered by this Will</strong>
+      <ul>
+        <li><strong>CPF savings</strong> are distributed via your <em>CPF Nomination</em> — log in at cpf.gov.sg to nominate.</li>
+        <li><strong>HDB flats in Joint Tenancy</strong> pass automatically to surviving owners — only Tenants-in-Common interests are governed by this Will.</li>
+        <li><strong>Insurance policies with named nominees</strong> are paid directly to nominees, outside of this Will.</li>
+      </ul>
+    </div>
+
+    <div id="assets-container"></div>
+    <button class="btn-add" onclick="addAsset()">+ Add Asset / Bequest</button>
+
+    <div class="nav-buttons">
+      <button class="btn-secondary" onclick="prev()">← Back</button>
+      <button class="btn-primary" onclick="next()">Next: Estate →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 5: RESIDUARY ESTATE ════════════════════════════════ -->
+  <div class="section-card" id="step-4">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">
+        <h2>Residuary Estate</h2>
+        <p>Everything not specifically gifted above forms the "Residuary Estate". Decide who receives it and in what proportions.</p>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">◆ Primary Residuary Beneficiary</div>
+      <div class="field-row cols-2">
+        <div>
+          <label>Full Name <span class="required">*</span></label>
+          <input type="text" id="r1_name" placeholder="">
+        </div>
+        <div>
+          <label>Relationship</label>
+          <input type="text" id="r1_rel" placeholder="e.g. Spouse, Child">
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div>
+          <label>Share of Residuary Estate <span class="required">*</span></label>
+          <select id="r1_share">
+            <option value="">Select…</option>
+            <option>100%</option>
+            <option>75%</option>
+            <option>66.7% (two-thirds)</option>
+            <option>50%</option>
+            <option>33.3% (one-third)</option>
+            <option>25%</option>
+            <option>Other (specify below)</option>
+          </select>
+        </div>
+        <div>
+          <label>NRIC / Passport No.</label>
+          <input type="text" id="r1_nric" placeholder="">
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">◆ Secondary / Additional Beneficiaries <span style="color:var(--ink-faint);font-size:0.62rem;">(add if dividing estate or as substitutes)</span></div>
+      <div id="residuary-container"></div>
+      <button class="btn-add" onclick="addResiduary()">+ Add Beneficiary</button>
+    </div>
+
+    <div class="field-group" style="margin-top:1.5rem;">
+      <label>Instructions if a beneficiary predeceases you <span class="optional">(optional)</span></label>
+      <textarea id="r_predeceased" placeholder="e.g. If [Name] predeceases me, their share shall pass equally to my surviving children."></textarea>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-secondary" onclick="prev()">← Back</button>
+      <button class="btn-primary" onclick="next()">Next: Funeral →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 6: FUNERAL ════════════════════════════════════════ -->
+  <div class="section-card" id="step-5">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">
+        <h2>Funeral &amp; Burial Wishes</h2>
+        <p>Optional guidance to your family and Executor. These are not legally binding but provide important direction.</p>
+      </div>
+    </div>
+
+    <div class="field-row cols-2">
+      <div>
+        <label>Type of Service</label>
+        <select id="f_service">
+          <option value="">Select…</option>
+          <option>Buddhist</option>
+          <option>Christian / Protestant</option>
+          <option>Catholic</option>
+          <option>Muslim (Islamic rites)</option>
+          <option>Hindu</option>
+          <option>Taoist</option>
+          <option>Civil / Non-Religious</option>
+          <option>No Preference</option>
+        </select>
+      </div>
+      <div>
+        <label>Disposition of Remains</label>
+        <select id="f_remains">
+          <option value="">Select…</option>
+          <option>Cremation</option>
+          <option>Burial</option>
+          <option>Cremation — ashes scattered at sea</option>
+          <option>No Preference</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row cols-2">
+      <div>
+        <label>Preferred Location / Facility</label>
+        <input type="text" id="f_location" placeholder="e.g. Mandai Columbarium, Choa Chu Kang Cemetery">
+      </div>
+      <div>
+        <label>Organ Donation (HOTA)</label>
+        <select id="f_organ">
+          <option value="">Select…</option>
+          <option>Registered under HOTA — do not object</option>
+          <option>Object to organ donation (HOTA opt-out registered)</option>
+          <option>Not registered — family to decide</option>
+          <option>Prefer not to specify</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <label>Other Funeral Wishes <span class="optional">(optional)</span></label>
+      <textarea id="f_other" placeholder="e.g. Simple ceremony preferred. No flowers — donations to a charity of choice. Favourite hymns: …"></textarea>
+    </div>
+    <div class="field-group">
+      <label>Personal Message to Family <span class="optional">(optional)</span></label>
+      <textarea id="f_message" placeholder="A personal note or message you'd like included in this Will." style="min-height:100px;"></textarea>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-secondary" onclick="prev()">← Back</button>
+      <button class="btn-primary" onclick="buildReview(); next()">Review Will →</button>
+    </div>
+  </div>
+
+  <!-- ═══ STEP 7: REVIEW ══════════════════════════════════════════ -->
+  <div class="section-card" id="step-6">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title">
+        <h2>Review &amp; Generate Will</h2>
+        <p>Review your entries below. Click any section to edit. When ready, generate a printable PDF.</p>
+      </div>
+    </div>
+
+    <div id="review-content"></div>
+
+    <div class="alert-box">
+      <strong>Before you print:</strong> Under the Wills Act 1838 (Singapore), this Will must be <strong>signed by you</strong> in the presence of <strong>two witnesses</strong>, who must also sign in your presence and each other's. Witnesses must be at least 21, of sound mind, and must <strong>not</strong> be beneficiaries or spouses of beneficiaries. Keep the signed original in a safe place and inform your Executor of its location. Consider lodging a copy with the <strong>SAL Wills Registry</strong> at sal.org.sg.
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-secondary" onclick="prev()">← Edit</button>
+      <button class="btn-gold" onclick="printWill()">⬇ Download / Print PDF</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ PRINTABLE WILL DOCUMENT (hidden until print) ════════════ -->
+<div class="will-document" id="willDocument">
+  <div class="will-doc-title">Last Will and Testament</div>
+  <div class="will-doc-subtitle">Republic of Singapore — Wills Act 1838 (Cap. 352)</div>
+  <div id="will-print-content"></div>
+</div>
+
+<script>
+let currentStep = 0;
+let assetCount = 0;
+let resiCount = 0;
+
+// ─── NAVIGATION ────────────────────────────────────────────────────
+function goTo(step) {
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  document.querySelectorAll('.step-tab')[currentStep].classList.remove('active');
+  if (step > currentStep) document.querySelectorAll('.step-tab')[currentStep].classList.add('done');
+  currentStep = step;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  document.querySelectorAll('.step-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === currentStep);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function next() { if (currentStep < 6) goTo(currentStep + 1); }
+function prev() { if (currentStep > 0) goTo(currentStep - 1); }
+
+// ─── DYNAMIC ROWS ──────────────────────────────────────────────────
+function addAsset() {
+  const c = document.getElementById('assets-container');
+  const id = assetCount++;
+  const div = document.createElement('div');
+  div.className = 'asset-row';
+  div.id = 'asset-' + id;
+  div.innerHTML = `
+    <div>
+      ${id === 0 ? '<label>Asset / Description</label>' : ''}
+      <input type="text" placeholder="e.g. HDB Flat at Blk 123 Tampines St 45" id="a_desc_${id}">
+    </div>
+    <div>
+      ${id === 0 ? '<label>Beneficiary Full Name</label>' : ''}
+      <input type="text" placeholder="Full Name / Share" id="a_bene_${id}">
+    </div>
+    <div style="${id === 0 ? 'padding-top:1.5rem' : ''}">
+      <button class="btn-remove" onclick="document.getElementById('asset-${id}').remove()">✕</button>
+    </div>`;
+  c.appendChild(div);
+}
+
+function addResiduary() {
+  const c = document.getElementById('residuary-container');
+  const id = resiCount++;
+  const div = document.createElement('div');
+  div.className = 'field-row cols-2';
+  div.id = 'resi-' + id;
+  div.style.marginBottom = '0.6rem';
+  div.innerHTML = `
+    <input type="text" placeholder="Full Name" id="r_name_${id}">
+    <div style="display:flex;gap:0.6rem;">
+      <input type="text" placeholder="Share (e.g. 25%)" id="r_share_${id}" style="flex:1">
+      <button class="btn-remove" onclick="document.getElementById('resi-${id}').remove()" style="align-self:flex-end">✕</button>
+    </div>`;
+  c.appendChild(div);
+}
+
+// Add initial rows
+addAsset();
+addResiduary = (function(orig) {
+  return function() {
+    const c = document.getElementById('residuary-container');
+    const id = resiCount++;
+    const div = document.createElement('div');
+    div.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:0.8rem;margin-bottom:0.8rem;align-items:end';
+    div.id = 'resi-' + id;
+    div.innerHTML = `
+      <input type="text" placeholder="Full Name" id="r_name_${id}">
+      <input type="text" placeholder="Share (e.g. 25%)" id="r_share_${id}">
+      <button class="btn-remove" onclick="document.getElementById('resi-${id}').remove()">✕</button>`;
+    c.appendChild(div);
+  };
+})(addResiduary);
+
+// ─── REVIEW ────────────────────────────────────────────────────────
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? (el.value || '—') : '—';
+}
+
+function reviewBlock(title, stepIdx, rows) {
+  const rowsHtml = rows.map(([k, v]) =>
+    v && v !== '—' ? `<div class="review-key">${k}</div><div class="review-val">${v}</div>` : ''
+  ).join('');
+  if (!rowsHtml.trim()) return '';
+  return `<div class="review-block">
+    <div class="review-block-title">
+      <span>${title}</span>
+      <button class="review-block-edit" onclick="goTo(${stepIdx})">Edit →</button>
+    </div>
+    <div class="review-grid">${rowsHtml}</div>
+  </div>`;
+}
+
+function buildReview() {
+  // Collect assets
+  let assetsHtml = '';
+  for (let i = 0; i < assetCount; i++) {
+    const d = document.getElementById('a_desc_' + i);
+    const b = document.getElementById('a_bene_' + i);
+    if (d && d.value) assetsHtml += `<div class="review-key">${d.value}</div><div class="review-val">${b ? b.value : '—'}</div>`;
+  }
+  // Collect extra residuary
+  let extraResi = '';
+  for (let i = 0; i < resiCount; i++) {
+    const n = document.getElementById('r_name_' + i);
+    const s = document.getElementById('r_share_' + i);
+    if (n && n.value) extraResi += `; ${n.value} (${s ? s.value : ''})`;
+  }
+
+  document.getElementById('review-content').innerHTML =
+    reviewBlock('Part 1 — Testator', 0, [
+      ['Full Name', val('t_name')],
+      ['NRIC / FIN / Passport', val('t_nric')],
+      ['Date of Birth', val('t_dob')],
+      ['Nationality', val('t_nationality')],
+      ['Religion', val('t_religion')],
+      ['Address', val('t_address')],
+    ]) +
+    reviewBlock('Part 2 — Primary Executor', 1, [
+      ['Full Name', val('e1_name')],
+      ['NRIC / Passport', val('e1_nric')],
+      ['Relationship', val('e1_rel')],
+      ['Phone', val('e1_phone')],
+      ['Email', val('e1_email')],
+    ]) +
+    reviewBlock('Part 2 — Substitute Executor', 1, [
+      ['Full Name', val('e2_name')],
+      ['NRIC / Passport', val('e2_nric')],
+      ['Relationship', val('e2_rel')],
+      ['Phone', val('e2_phone')],
+    ]) +
+    reviewBlock('Part 3 — Guardian', 2, [
+      ['Children', val('g_children')],
+      ['Guardian Name', val('g_name')],
+      ['NRIC / Passport', val('g_nric')],
+      ['Relationship', val('g_rel')],
+      ['Phone', val('g_phone')],
+    ]) +
+    (assetsHtml ? `<div class="review-block"><div class="review-block-title"><span>Part 4 — Specific Gifts</span><button class="review-block-edit" onclick="goTo(3)">Edit →</button></div><div class="review-grid">${assetsHtml}</div></div>` : '') +
+    reviewBlock('Part 5 — Residuary Estate', 4, [
+      ['Primary Beneficiary', val('r1_name')],
+      ['Share', val('r1_share')],
+      ['Relationship', val('r1_rel')],
+      ['Additional', extraResi || '—'],
+      ['If predeceased', val('r_predeceased')],
+    ]) +
+    reviewBlock('Part 6 — Funeral Wishes', 5, [
+      ['Service Type', val('f_service')],
+      ['Remains', val('f_remains')],
+      ['Location', val('f_location')],
+      ['Organ Donation', val('f_organ')],
+      ['Other Wishes', val('f_other')],
+      ['Personal Message', val('f_message')],
+    ]);
+}
+
+// ─── PRINT ─────────────────────────────────────────────────────────
+function printWill() {
+  // Gather assets
+  let assetsRows = '';
+  for (let i = 0; i < assetCount; i++) {
+    const d = document.getElementById('a_desc_' + i);
+    const b = document.getElementById('a_bene_' + i);
+    if (d && d.value) assetsRows += `<tr><td>${d.value}</td><td>${b ? b.value : ''}</td></tr>`;
+  }
+  let resiRows = '';
+  const r1n = val('r1_name'), r1s = val('r1_share');
+  if (r1n !== '—') resiRows += `<tr><td>${r1n}</td><td>${val('r1_rel')}</td><td>${r1s}</td></tr>`;
+  for (let i = 0; i < resiCount; i++) {
+    const n = document.getElementById('r_name_' + i);
+    const s = document.getElementById('r_share_' + i);
+    if (n && n.value) resiRows += `<tr><td>${n.value}</td><td></td><td>${s ? s.value : ''}</td></tr>`;
+  }
+
+  const dob = val('t_dob') !== '—' ? new Date(val('t_dob')).toLocaleDateString('en-SG', {day:'numeric',month:'long',year:'numeric'}) : '_______________';
+
+  document.getElementById('will-print-content').innerHTML = `
+    <div class="will-doc-section">
+      <h3>Part 1 — Declaration of Testator</h3>
+      <p>I, <strong>${val('t_name')}</strong>, bearing NRIC / Passport No. <strong>${val('t_nric')}</strong>, born on <strong>${dob}</strong>, a <strong>${val('t_nationality')}</strong>, residing at <strong>${val('t_address')}</strong>, being of sound mind and disposing memory, hereby revoke all former Wills, codicils and testamentary dispositions previously made by me and declare this to be my Last Will and Testament, made in accordance with the Wills Act 1838 (Cap. 352) of the Republic of Singapore.</p>
+    </div>
+
+    <div class="will-doc-section">
+      <h3>Part 2 — Appointment of Executor(s)</h3>
+      <p>I appoint <strong>${val('e1_name')}</strong> (NRIC/Passport: ${val('e1_nric')}), my <strong>${val('e1_rel')}</strong>, of ${val('e1_phone')} / ${val('e1_email')}, as the Executor of this my Will.</p>
+      ${val('e2_name') !== '—' ? `<p>In the event that <strong>${val('e1_name')}</strong> is unable or unwilling to act, I appoint <strong>${val('e2_name')}</strong> (NRIC/Passport: ${val('e2_nric')}), my <strong>${val('e2_rel')}</strong>, as the Substitute Executor.</p>` : ''}
+    </div>
+
+    ${val('g_name') !== '—' ? `<div class="will-doc-section">
+      <h3>Part 3 — Appointment of Guardian</h3>
+      <p>In respect of my minor children (${val('g_children')}), I hereby appoint <strong>${val('g_name')}</strong> (NRIC/Passport: ${val('g_nric')}), who is my <strong>${val('g_rel')}</strong>, as Guardian of my minor children upon my death.</p>
+    </div>` : ''}
+
+    ${assetsRows ? `<div class="will-doc-section">
+      <h3>Part 4 — Specific Gifts and Bequests</h3>
+      <p>I give, bequeath, and devise the following specific assets to the respective Beneficiaries:</p>
+      <table class="will-doc-table">
+        <thead><tr><th>Asset / Description</th><th>Beneficiary</th></tr></thead>
+        <tbody>${assetsRows}</tbody>
+      </table>
+    </div>` : ''}
+
+    ${resiRows ? `<div class="will-doc-section">
+      <h3>Part 5 — Residuary Estate</h3>
+      <p>I give all the remainder and residue of my estate, both real and personal, not otherwise disposed of by this Will (the "Residuary Estate"), to the following Beneficiaries in the proportions set out below:</p>
+      <table class="will-doc-table">
+        <thead><tr><th>Beneficiary</th><th>Relationship</th><th>Share</th></tr></thead>
+        <tbody>${resiRows}</tbody>
+      </table>
+      ${val('r_predeceased') !== '—' ? `<p><em>Substitution: ${val('r_predeceased')}</em></p>` : ''}
+    </div>` : ''}
+
+    <div class="will-doc-section">
+      <h3>Part 6 — Funeral and Burial Wishes</h3>
+      <p>The following are my wishes regarding my funeral arrangements (not legally binding, provided as guidance):</p>
+      <table class="will-doc-table">
+        <tbody>
+          <tr><td><strong>Service Type</strong></td><td>${val('f_service')}</td></tr>
+          <tr><td><strong>Disposition of Remains</strong></td><td>${val('f_remains')}</td></tr>
+          <tr><td><strong>Preferred Location</strong></td><td>${val('f_location')}</td></tr>
+          <tr><td><strong>Organ Donation</strong></td><td>${val('f_organ')}</td></tr>
+          ${val('f_other') !== '—' ? `<tr><td><strong>Other Wishes</strong></td><td>${val('f_other')}</td></tr>` : ''}
+          ${val('f_message') !== '—' ? `<tr><td><strong>Personal Message</strong></td><td><em>${val('f_message')}</em></td></tr>` : ''}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="will-doc-section">
+      <h3>Part 7 — Singapore-Specific Notes</h3>
+      <p>Note: CPF savings are distributed via a separate CPF Nomination and are not governed by this Will. HDB flats held in Joint Tenancy pass by survivorship. Insurance proceeds paid to nominated beneficiaries are outside this estate. Muslim beneficiaries' entitlements may be governed by AMLA.</p>
+    </div>
+
+    <div class="will-doc-section sig-block">
+      <h3>Part 8 — Execution</h3>
+      <p>SIGNED by the Testator <strong>${val('t_name')}</strong> as his/her Last Will and Testament on the _______ day of _________________ 20_____, in the presence of the witnesses named below, who have signed in the presence of the Testator and of each other.</p>
+
+      <div style="margin-top:2.5rem;display:flex;gap:3rem;flex-wrap:wrap;">
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-label">Signature of Testator</div>
+          <div class="sig-label" style="margin-top:0.3rem">${val('t_name')}</div>
+          <div class="sig-label">NRIC: ${val('t_nric')}</div>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;display:flex;gap:4rem;flex-wrap:wrap;">
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-label">Signature of Witness 1</div>
+          <div class="sig-label" style="margin-top:0.3rem">Name: _________________________</div>
+          <div class="sig-label">NRIC: _________________________</div>
+          <div class="sig-label">Address: _______________________</div>
+          <div class="sig-label">Occupation: ____________________</div>
+        </div>
+        <div>
+          <div class="sig-line"></div>
+          <div class="sig-label">Signature of Witness 2</div>
+          <div class="sig-label" style="margin-top:0.3rem">Name: _________________________</div>
+          <div class="sig-label">NRIC: _________________________</div>
+          <div class="sig-label">Address: _______________________</div>
+          <div class="sig-label">Occupation: ____________________</div>
+        </div>
+      </div>
+
+      <p style="margin-top:2rem;font-size:0.8rem;color:#666;text-align:center;">— End of Will — Keep the original in a safe place and inform your Executor of its location. —<br>Consider lodging a copy with the SAL Wills Registry: www.sal.org.sg</p>
+    </div>`;
+
+  // Show will doc and hide form, then print
+  document.querySelector('.container').style.display = 'none';
+  document.querySelector('header').style.display = 'none';
+  document.querySelector('.progress-bar').style.display = 'none';
+  document.getElementById('willDocument').style.display = 'block';
+  window.print();
+  // Restore
+  setTimeout(() => {
+    document.querySelector('.container').style.display = '';
+    document.querySelector('header').style.display = '';
+    document.querySelector('.progress-bar').style.display = '';
+    document.getElementById('willDocument').style.display = 'none';
+  }, 1000);
+}
+</script>
+</body>
+</html>
